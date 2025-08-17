@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Missä oot – autoscroll 0.4x</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --fg: #eaeef7;
+    --muted: #9aa3b2;
+    --accent: #6ea8fe;
+    --card: #161923;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  header, footer {
+    position: sticky; top: 0; z-index: 10;
+    background: linear-gradient(180deg, var(--card), rgba(22,25,35,0.75));
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #22283a;
+  }
+  header .bar, footer .bar {
+    max-width: 900px; margin: 0 auto; padding: 10px 16px;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  h1 { font-size: 18px; margin: 0 8px 0 0; }
+  .grow { flex: 1 1 auto; }
+  .btn {
+    background: #20263a; color: var(--fg); border: 1px solid #2a3150;
+    padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+  select, input[type="checkbox"] {
+    background: #20263a; color: var(--fg);
+    border: 1px solid #2a3150; border-radius: 8px; padding: 6px 8px;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 18px 16px 96px; }
+  .card {
+    background: var(--card); border: 1px solid #22283a;
+    border-radius: 16px; padding: 18px;
+  }
+  .meta { color: var(--muted); margin-bottom: 6px; }
+  pre {
+    white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    line-height: 1.7; font-size: 16px; margin: 0;
+  }
+  .chord { color: var(--accent); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .spacer { height: 48px; }
+  footer { bottom: 0; top: unset; border-top: 1px solid #22283a; border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <h1>Missä oot – autoscroll</h1>
+    <div class="grow"></div>
+    <label>Speed
+      <select id="speed">
+        <option value="0.2">0.2×</option>
+        <option value="0.3">0.3×</option>
+        <option value="0.4" selected>0.4×</option>
+        <option value="0.6">0.6×</option>
+        <option value="0.8">0.8×</option>
+        <option value="1.0">1.0×</option>
+      </select>
+    </label>
+    <button class="btn" id="start">Start</button>
+    <button class="btn" id="pause">Pause</button>
+    <button class="btn" id="top">Back to top</button>
+    <label class="muted" title="Pysäytä kun hiiri on sisällön päällä">
+      <input type="checkbox" id="pauseOnHover" checked /> pause on hover
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="meta">Sävellajit: G, D, Em, A • Vesta-henkinen • A(x)=mutelyönti</div>
+    <pre id="lyrics"><!-- SONG STARTS -->
+
+<span class="muted">## Verse 1</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Tavattiin eka kertaa pubissa
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Siinä hämärässä tilassa
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Sun silmissä jotain, en tiennyt mitä
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Mut jäit mun mieleen, jäit mun mieleen
+
+<span class="muted">## Verse 2</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Lähdin pois, lähdin etsimään itteeni
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Mut kannoin sua mukana salaa repussani
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Tuu mua lähemmäs, sua jäin miettimään
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Ja kaikki muu tuntui vaan katoamaan
+
+<span class="muted">## Pre-Chorus</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">A</span>       <span class="chord">Em</span>
+En tuntenut sua, mut se ei estänyt mua
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">A</span>       <span class="chord">Em</span>
+Pelkään, että joku toinen sut vie
+
+<span class="muted">## Chorus (alkaa Em)</span>
+<span class="chord">Em</span>
+Missä oot, mä huudan kovempaa-em
+<span class="chord">G</span>
+Vaikka en sua tunnekaa-em
+<span class="chord">Em</span>
+Haluun enemmän kuin sain-em
+<span class="chord">A</span>
+Pelottaa, et menetän sun unelmem-em
+
+<span class="muted">## Verse 3</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Sanoinko liikaa vai liian vähän
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Sun jälkeen kaikki muu tuntuu häviävän
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Mä teen susta vaimon jo mielessäni
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Vaikka en tunne edes sun toista nimeäsi
+
+<span class="muted">## Pre-Chorus</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">A</span>       <span class="chord">Em</span>
+En tuntenut sua, mut se ei pysäyttänyt mua
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">A</span>       <span class="chord">Em</span>
+Ja nyt oon varma, että tie vie suhun
+
+<span class="muted">## Chorus</span>
+<span class="chord">Em</span>
+Missä oot, mä huudan kovempaa-em
+<span class="chord">G</span>
+Vaikka en sua tunnekaa-em
+<span class="chord">Em</span>
+Haluun enemmän kuin sain-em
+<span class="chord">A</span>
+Pelottaa, et menetän sun unelmem-em
+
+<span class="muted">## Bridge</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">A</span>       <span class="chord">Em</span>
+Tuu mua kohti, jos uskallat tulla
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">A</span>       <span class="chord">Em</span>
+Mun sydän on auki, ei pysy lukon alla
+
+<span class="muted">## Final Chorus</span>
+<span class="chord">Em</span>
+Missä oot, mä huudan kovempaa-em
+<span class="chord">G</span>
+Vaikka en sua tunnekaa-em
+<span class="chord">Em</span>
+Haluun enemmän kuin sain-em
+<span class="chord">A</span>
+Nyt en enää päästä sua menemään-em
+
+<span class="muted">## Outro</span>
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Tammikuussa se alko
+<span class="chord">G</span>       <span class="chord">D</span>       <span class="chord">Em</span>      <span class="chord">A</span>(x)
+Nyt mä haluun tietää, mihin me päädytään
+
+<!-- SONG ENDS --></pre>
+    <div class="spacer"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="bar">
+    <span class="muted">Vinkit: välilyönti = start/pause • Home/End = alku/loppu</span>
+  </div>
+</footer>
+
+<script>
+  // Autoscroll: 1.0x = 1 viewport height / 10s
+  const BASE_VH_PER_SEC = 1 / 10; // vh per second at 1.0x
+  const speedSel = document.getElementById('speed');
+  const btnStart = document.getElementById('start');
+  const btnPause = document.getElementById('pause');
+  const btnTop = document.getElementById('top');
+  const pauseOnHover = document.getElementById('pauseOnHover');
+  const lyrics = document.getElementById('lyrics');
+
+  let running = false;
+  let lastTs = 0;
+  let rafId = null;
+  let hoverPause = false;
+
+  function step(ts) {
+    if (!running) return;
+    if (!lastTs) lastTs = ts;
+    const dt = (ts - lastTs) / 1000; // seconds
+    lastTs = ts;
+
+    const factor = parseFloat(speedSel.value); // 0.2..1.0
+    const vhPerSec = BASE_VH_PER_SEC * factor;
+    const pxPerSec = vhPerSec * window.innerHeight;
+    const dy = pxPerSec * dt;
+
+    // stop at bottom
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight - 2;
+    const next = Math.min(window.scrollY + dy, maxScroll);
+
+    window.scrollTo({ top: next, behavior: 'auto' });
+
+    if (next >= maxScroll) {
+      running = false; rafId = null; return;
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (running) return;
+    running = true; lastTs = 0;
+    rafId = requestAnimationFrame(step);
+  }
+  function pause() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  btnStart.addEventListener('click', start);
+  btnPause.addEventListener('click', pause);
+  btnTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  speedSel.addEventListener('change', () => { /* takes effect next frame */ });
+
+  // Pause on hover inside lyrics
+  lyrics.addEventListener('mouseenter', () => {
+    if (pauseOnHover.checked) { hoverPause = running; pause(); }
+  });
+  lyrics.addEventListener('mouseleave', () => {
+    if (pauseOnHover.checked && hoverPause) { hoverPause = false; start(); }
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); running ? pause() : start(); }
+    if (e.code === 'Home') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (e.code === 'End')  {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: maxScroll, behavior: 'smooth' });
+    }
+  });
+
+  // Auto-start at 0.4x after load
+  window.addEventListener('load', () => {
+    speedSel.value = "0.4";
+    start();
+  });
+</script>
+</body>
+</html>
+
